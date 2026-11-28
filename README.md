@@ -1,10 +1,12 @@
 # warmth · 免费羊毛巡查 skill
 
-每天到全网巡查真正免费的资源与羊毛，只报**不用绑卡、不用手机号**的 $0 offer。
+每天到全网巡查真正免费的资源与羊毛，只报**不用绑卡、不用手机号**的 $0 offer。另有模式二：每天播报 AI 圈热点——X 上 3 件 AI 大事件 + GitHub 上 2 到 3 个最热 AI 项目（带星标数）。
 
 ## 这是什么
 
 一个给 AI 助手用的 skill：每天（或按需）到 X、GitHub、Product Hunt、Hacker News、Reddit、官方博客和免费资源聚合站巡查一遍，把新发现的免费资源核实清楚再汇报；不符合的直接排除并记下原因；没找到新的就不打扰。
+
+另有模式二：每天播报 AI 圈热点（X 上 3 件 AI 大事件 + GitHub 上 2 到 3 个最热 AI 项目，带星标数），来自 2026-11-23 起每天跑的播报实战。
 
 它来自 2026 年 11 月连续 5 天的实战巡查沉淀：已报 10 个项目（Groq、Daytona、Neon、Z.AI、Gemini、InstaBox、OpenRouter、Prized、TeraBox、Google Colab），排除 40 多条。实战里踩过的坑都写进了规则里。
 
@@ -15,6 +17,7 @@
 - **硬规则**：不绑卡、不填手机号、只报 $0、试用期到期后会怎样必须说清、只发现不注册。
 - **去重**：seen-file 机制，已报过、已排除过的永不重复报、永不重复核查。
 - **核实**：官方定价页 + 注册页逐项核对清单，核实不了就不报；官网说法和博客说法矛盾时以官网为准。
+- **模式二：播报 AI 热点**：每天 X 上 3 件 AI 大事件 + GitHub 上 2 到 3 个最热 AI 项目，带星标数；GitHub 项目单独记一份播报去重文件，报过的不重复。
 
 ## 目录结构
 
@@ -25,9 +28,11 @@ warmth/
 ├── references/
 │   ├── sources.md             各来源怎么查、入口链接
 │   ├── verification-checklist.md   核实清单：定价页、注册页、条款、有效期、额度、绑卡/手机号检查点
-│   └── exclusion-guide.md     常见排除情形与话术（来自实战排除记录）
+│   ├── exclusion-guide.md     常见排除情形与话术（来自实战排除记录）
+│   └── hot-broadcast-guide.md 模式二实操手册：关键词、热度判断、核实、GitHub 项目挑选、播报去重
 ├── examples/
-│   └── sample-report.md       样例汇报（Groq / Neon / Colab 三条真实已报项目）
+│   ├── sample-report.md       样例汇报（Groq / Neon / Colab 三条真实已报项目）
+│   └── sample-broadcast.md    样例播报（2026-11-28 当天真实播报的 X 3 件 + GitHub 3 个项目）
 └── scripts/
     └── check_seen.py          小工具：查一个项目是否已在 seen-file 里
 ```
@@ -43,6 +48,7 @@ npx skills add WanCai8908/warmth
 - “每天帮我找免费羊毛”——按工作流跑一次完整巡查。
 - “有没有免费的 GPU？”——只巡查指定类别。
 - “巡查一下 Product Hunt”——只巡查指定来源。
+- “今天 AI 有什么大事？”——跑一次模式二播报。
 
 第一次使用前，先定一个去重文件（seen-file）的存放路径，例如 `~/workspace/warmth/seen.md`，按 `SKILL.md` 里“去重机制”一节的格式建好（已报区 + 已排除区）。巡查开始前先读它，巡查结束时把新条目写进去。
 
@@ -67,6 +73,7 @@ npx skills add WanCai8908/warmth
 3. 只发现、不注册：不替用户注册、不填表单、不点领取按钮、不做需要登录的操作。
 4. 核实不了就不报；不编造链接、不编造数字、不猜有效期。
 5. 没找到新的就不打扰用户。
+6. 模式二：只报 AI、只报核实过的真事、每天都发；GitHub 项目星标数写汇报当天的数字。
 
 完整规则见 `SKILL.md`。
 
